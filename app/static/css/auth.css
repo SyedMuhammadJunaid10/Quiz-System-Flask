@@ -1,0 +1,82 @@
+/* Register CSS */
+    body {
+            background: linear-gradient(135deg, #a6c1ee);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background-color: #ffffffcc;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .form-floating input, .form-floating select {
+            border-radius: 10px;
+        }
+        .form-floating input:focus, .form-floating select:focus {
+            border-color: #a777e3;
+            box-shadow: 0 0 5px rgba(167, 119, 227, 0.5);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #a777e3, #3a042b);
+            color: white;
+            transition: all 0.4s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .link {
+            color: #a777e3;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+/* LOgin CSS */
+     .card {
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background-color: #ffffffcc;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .form-floating input:focus {
+            border-color: #6e8efb;
+            box-shadow: 0 0 5px rgba(110, 142, 251, 0.5);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #6e8efb, #9973e6);
+            color: white;
+            transition: all 0.4s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .link {
+            color: #6e8efb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }

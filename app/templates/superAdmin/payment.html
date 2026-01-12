@@ -1,0 +1,242 @@
+{%extends 'superAdmin/Basedashboard.html'%}
+{%block title%} superAdmin | Payment {%endblock%}
+{%block content%}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="pageTitle">Payment Plans</h2>
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">1</span>
+                </button>
+                <div class="current-date">
+                    <i class="far fa-calendar"></i>
+                    <span id="currentDate">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search plans...">
+            </div>
+            
+            <div class="filter-bar">
+                <select class="filter-select">
+                    <option value="all">All Plans</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+                <button class="btn btn-primary" id="createPlanBtn">
+                    <i class="fas fa-plus-circle"></i> Create New Plan
+                </button>
+            </div>
+            
+            <!-- Plans Grid -->
+            <div class="plans-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-bottom: 30px;">
+                <!-- Basic Plan -->
+                 {%for plan in plans%}
+                <div class="plan-card" style="position: relative;">
+                    <div class="plan-badge" style="background-color: var(--warning-color);">Most Popular</div>
+                    <div class="plan-name">{{plan[1]}}</div>
+                    <div class="plan-price">{{plan[2]}}<span>/{{plan[7]}}</span></div>
+                    <div class="plan-features">
+                        <li><i class="fas fa-check"></i> Create up to {{plan[6]}} quizzes</li>
+                        <li><i class="fas fa-check"></i> {{plan[5]}} questions per quiz</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-times"></i> No custom branding</li>
+                        <li><i class="fas fa-times"></i> Limited support</li>
+                    </div>
+                    <div class="d-flex gap-10 mt-20">
+                        <button class="btn btn-outline btn-sm" onclick="editPlan('basic')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                      <a href="{{ url_for('superadmin_bp.delete_plan', id=plan[0]) }}"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('Are you sure you want to delete this plan?')">
+    <i class="fas fa-trash"></i> Delete
+</a>
+                        <span class="status-badge status-active" style="margin-left: auto;">{{plan[4]}}</span>
+                    </div>
+                </div>
+                {%endfor%}
+                
+               
+            </div>
+            
+            <!-- Plan Statistics -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Plan Distribution</h3>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Total Active Plans</label>
+                        <div class="form-control">4</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Most Popular Plan</label>
+                        <div class="form-control">Premium (98 teachers)</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total Monthly Revenue</label>
+                        <div class="form-control">$2,845.50</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Avg. Revenue per Teacher</label>
+                        <div class="form-control">$18.25</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="createPlanModal">
+        <div class="modal">
+            <div class="modal-header">
+                   {%with messages=get_flashed_messages(with_categories=true)%}
+            {%if messages%}
+                {%for category,msg in messages%}
+                     <div class="alert alert-{{category}} text-center">{{ msg }}</div>
+                {% endfor %}
+            {%endif%}
+        {% endwith %}
+                <h3 class="modal-title">Create New Payment Plan</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createPlanForm"  method="POST" action="{{url_for('superadmin_bp.add_payment')}}">
+                    <div class="form-group">
+                        <label for="planName" class="form-label">Plan Name</label>
+                        <input type="text" id="planName" name="planName" class="form-control" placeholder="e.g., Premium Plan" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="planDescription" class="form-label">Description</label>
+                        <textarea id="planDescription" name='planDescription' class="form-control" rows="3" placeholder="Describe the plan features"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="planPrice" class="form-label">Monthly Price ($)</label>
+                            <input type="number" id="planPrice" name="planPrice" class="form-control" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="planDuration" class="form-label">Billing Cycle</label>
+                            <select id="planDuration" name='planDuration' class="form-control" required>
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly (Save 20%)</option>
+                                <option value="quarterly">Quarterly</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="maxQuizzes" class="form-label">Max Quizzes</label>
+                            <input type="number" id="maxQuizzes" name='Quiz' class="form-control" min="0" placeholder="0 for unlimited">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="maxQuestions" class="form-label">Max Questions per Quiz</label>
+                            <input type="number" id="maxQuestions" name="question" class="form-control" min="0" placeholder="0 for unlimited">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Features</label>
+                        <div class="form-control" style="height: auto; padding: 15px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="analytics">
+                                    <span>Advanced Analytics</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="branding">
+                                    <span>Custom Branding</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="support">
+                                    <span>Priority Support</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="export">
+                                    <span>Data Export</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="api">
+                                    <span>API Access</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" name="features[]" value="white_label">
+                                    <span>White Label</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="planStatus" class="form-label">Status</label>
+                        <select id="planStatus" name='status' class="form-control" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="coming_soon">Coming Soon</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-cancel">Cancel</button>
+                <button class="btn btn-primary" onclick="createPlan()">Create Plan</button>
+            </div>
+        </div>
+    </div>
+
+   <!-- <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Confirmation</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this payment plan? Existing subscriptions will remain active.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-cancel">Cancel</button>
+                <button class="btn btn-danger btn-confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div> -->
+
+    <script>
+        function editPlan(planId) {
+            // Load plan data and open edit modal
+            console.log('Editing plan:', planId);
+            // In real app, you would fetch plan data and populate form
+            openModal('createPlanModal');
+            document.getElementById('modalTitle').textContent = 'Edit Payment Plan';
+        }
+        
+        function createPlan() {
+         document.getElementById('createPlanForm').submit();
+
+         showNotification('Payment plan created successfully!', 'success');
+
+}
+
+    </script>
+
+{%endblock%}

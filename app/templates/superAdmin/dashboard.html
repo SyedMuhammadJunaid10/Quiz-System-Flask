@@ -1,0 +1,199 @@
+{%extends 'superAdmin/Basedashboard.html'%}
+{%block title%} Dashboard {%endblock%}
+{%block content%}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="pageTitle">Dashboard</h2>
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+                <div class="current-date">
+                    <i class="far fa-calendar"></i>
+                    <span id="currentDate">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon admin">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{total_admins}}</h3>
+                        <p>Total Admins</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{active_teachers}}</h3>
+                        <p>Active Teachers</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{revenue}}</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon plan">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{total_plans}}</h3>
+                        <p>Payment Plans</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h4>Add New Admin</h4>
+                    <p>Create new admin accounts</p>
+                    <a href="{{url_for('superadmin_bp.admin')}}" class="btn btn-primary btn-sm">Add Admin</a>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4>Create Plan</h4>
+                    <p>Create new payment plans</p>
+                    <a href="{{url_for('superadmin_bp.payment')}}" class="btn btn-primary btn-sm">Create Plan</a>
+                </div>
+                
+               <!-- <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>View Reports</h4>
+                    <p>View system analytics</p>
+                    <a href="transactions.html" class="btn btn-primary btn-sm">View Reports</a>
+                </div> -->
+                
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h4>System Settings</h4>
+                    <p>Configure system settings</p>
+                    <a href="{{url_for('superadmin_bp.setting')}}" class="btn btn-primary btn-sm">Settings</a>
+                </div>
+            </div>
+            
+            <!-- Recent Activities -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3 class="table-title">Recent Activities Teachers</h3>
+                    <div class="table-actions">
+                        <select class="filter-select">
+                            <option value="all">All Activities</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>status</th>
+                                <th>admin</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {%for alluser in all_users%}
+                            <tr>
+                                <td>{{alluser[7]}}</td>
+                                <td>{{alluser[1]}} Teacher</td>
+                                <td>Created Quiz</td>
+                                <td>{{alluser[4]}}</td>
+                                <td>{{alluser[5]}}</td>
+                                <td>{{alluser[0]}}</td>
+
+                            </tr>
+                            
+                          {%endfor%}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- System Status -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">System Status</h3>
+                    <span class="status-badge status-active">All Systems Operational</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Server Uptime</label>
+                        <div class="form-control">99.8%</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Active Sessions</label>
+                        <div class="form-control">142</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Storage Usage</label>
+                        <div class="form-control">65% (3.2GB/5GB)</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Backup</label>
+                        <div class="form-control">2023-10-25 02:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Confirmation</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this item? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-cancel">Cancel</button>
+                <button class="btn btn-danger btn-confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+{%endblock%}

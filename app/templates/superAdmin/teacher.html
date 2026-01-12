@@ -1,0 +1,325 @@
+{%extends 'superAdmin/Basedashboard.html'%}
+{%block title%} superAdmin | Teacher {%endblock%}
+{%block content%}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="pageTitle">Teacher Management</h2>
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">2</span>
+                </button>
+                <div class="current-date">
+                    <i class="far fa-calendar"></i>
+                    <span id="currentDate">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search teachers...">
+            </div>
+            
+            <div class="filter-bar">
+                <select class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="suspended">Suspended</option>
+                </select>
+                <select class="filter-select">
+                    <option value="all">All Plans</option>
+                    <option value="basic">Basic</option>
+                    <option value="premium">Premium</option>
+                    <option value="enterprise">Enterprise</option>
+                </select>
+                <button class="btn btn-primary" id="addTeacherBtn">
+                    <i class="fas fa-user-plus"></i> Add Teacher
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <div class="table-header">
+                    <h3 class="table-title">Teachers List</h3>
+                    <div class="table-actions">
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-envelope"></i> Send Bulk Email
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Teacher</th>
+                                <th>Email</th>
+                                <th>Plan</th>
+                                <th>Quizzes</th>
+                                <th>Students</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#T001</td>
+                                <td>
+                                    <div class="d-flex align-center gap-10">
+                                        <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div>John Teacher</div>
+                                            <div class="text-muted" style="font-size: 0.85rem;">Mathematics</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>john@example.com</td>
+                                <td><span class="status-badge status-active">Premium</span></td>
+                                <td>15</td>
+                                <td>245</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2023-03-15</td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-icon btn-delete" data-id="T001" data-type="teacher" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#T002</td>
+                                <td>
+                                    <div class="d-flex align-center gap-10">
+                                        <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div>Sarah Educator</div>
+                                            <div class="text-muted" style="font-size: 0.85rem;">Science</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>sarah@example.com</td>
+                                <td><span class="status-badge" style="background-color: rgba(237, 137, 54, 0.1); color: #ed8936;">Basic</span></td>
+                                <td>8</td>
+                                <td>120</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2023-04-20</td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-icon btn-delete" data-id="T002" data-type="teacher" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#T003</td>
+                                <td>
+                                    <div class="d-flex align-center gap-10">
+                                        <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div>Michael Tutor</div>
+                                            <div class="text-muted" style="font-size: 0.85rem;">History</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>michael@example.com</td>
+                                <td><span class="status-badge status-active">Premium</span></td>
+                                <td>12</td>
+                                <td>180</td>
+                                <td><span class="status-badge status-suspended">Suspended</span></td>
+                                <td>2023-05-10</td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-warning btn-sm btn-icon" title="Activate">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-icon btn-delete" data-id="T003" data-type="teacher" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#T004</td>
+                                <td>
+                                    <div class="d-flex align-center gap-10">
+                                        <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.9rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div>Emily Instructor</div>
+                                            <div class="text-muted" style="font-size: 0.85rem;">English</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>emily@example.com</td>
+                                <td><span class="status-badge" style="background-color: rgba(56, 178, 172, 0.1); color: #38b2ac;">Enterprise</span></td>
+                                <td>25</td>
+                                <td>320</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>2023-06-15</td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-icon" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm btn-icon btn-delete" data-id="T004" data-type="teacher" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Teacher Statistics -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Teacher Statistics</h3>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Total Teachers</label>
+                        <div class="form-control">156</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Active Teachers</label>
+                        <div class="form-control">142</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Premium Plans</label>
+                        <div class="form-control">98</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Avg. Quizzes/Teacher</label>
+                        <div class="form-control">12.5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="addTeacherModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Teacher</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTeacherForm" method="POST" action="{{url_for('superadmin_bp.teacher')}}">
+                    <div class="form-group">
+                        <label for="teacherName" class="form-label">Full Name</label>
+                        <input type="text" id="teacherName" name="fullname"  class="form-control" placeholder="Enter teacher name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="teacherEmail"  class="form-label">Email Address</label>
+                        <input type="email" id="teacherEmail" name="Email" class="form-control" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherpassword"  class="form-label">Password</label>
+                        <input type="Password" id="teacherpassword" name="password" class="form-control" placeholder="Enter email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="teacherSubject" class="form-label">Subject/Subject</label>
+                        <input type="text" id="teacherSubject" name="subject" class="form-control" placeholder="e.g., Mathematics, Science">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherPlan" class="form-label">Initial Plan</label>
+                            <select id="teacherPlan" name="" class="form-control" required>
+                                <option value="">Select Plan</option>
+                                <option value="basic">Basic</option>
+                                <option value="premium">Premium</option>
+                                <option value="enterprise">Enterprise</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teacherStatus" name="status" class="form-label">Status</label>
+                            <select id="teacherStatus" class="form-control" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-cancel">Cancel</button>
+                <button class="btn btn-primary" onclick="addTeacher()">Add Teacher</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Confirmation</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this teacher? All their quizzes and data will be permanently removed.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-cancel">Cancel</button>
+                <button class="btn btn-danger btn-confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addTeacher() {
+            const form = document.getElementById('addTeacherForm');
+            
+            // Simulate API call
+            console.log('Adding new teacher...');
+            
+            // Show success message
+            showNotification('Teacher added successfully! An invitation email has been sent.', 'success');
+            closeModal();
+            
+            // Reset form
+            form.reset();
+        }
+    </script>
+{%endblock%}

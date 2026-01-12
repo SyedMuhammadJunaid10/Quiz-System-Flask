@@ -1,0 +1,78 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+env/
+ENV/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.local
+.env.production
+
+# =========================
+# Flask
+# =========================
+instance/
+*.log
+
+# =========================
+# Firebase (IMPORTANT)
+# =========================
+firebase-key.json
+serviceAccountKey.json
+firebase-adminsdk*.json
+firebase_config.py
+
+
+# =========================
+# Database
+# =========================
+*.sql
+*.db
+
+# =========================
+# Uploads / Media
+# =========================
+uploads/
+static/uploads/
+static/images/uploads/
+
+# =========================
+# Cache & Temp Files
+# =========================
+.cache/
+*.tmp
+*.temp
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+
+
+# =========================
+# Tests / Coverage
+# =========================
+.coverage
+htmlcov/

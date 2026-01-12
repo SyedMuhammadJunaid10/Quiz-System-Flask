@@ -1,0 +1,10 @@
+Flask
+Flask-MySQLdb
+Flask-wtf
+python-dotenv
+functools
+Werkzeug
+flask_mail
+os
+stripe
+firebase-admin

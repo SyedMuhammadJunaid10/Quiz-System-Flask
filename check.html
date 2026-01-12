@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizPro | Quizzes Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="logo-text">QuizPro</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-label">Main</div>
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="teachers.html" class="menu-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Teachers</span>
+                </a>
+                <a href="students.html" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                
+                <div class="menu-label">Content</div>
+                <a href="quizzes.html" class="menu-item active">
+                    <i class="fas fa-book"></i>
+                    <span>Quizzes</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+                
+                <div class="menu-label">Business</div>
+                <a href="subscriptions.html" class="menu-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Subscriptions</span>
+                </a>
+                <a href="reports.html" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                
+                <div class="menu-label">System</div>
+                <a href="settings.html" class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <i class="fas fa-headset"></i>
+                    <span>Support</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="nav-left">
+                    <button class="toggle-sidebar" id="toggleSidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search quizzes...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="nav-icon">
+                        <i class="far fa-bell"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="far fa-envelope"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <div class="user-name">Admin User</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes Content -->
+            <div class="page-content active">
+                <div class="page-header">
+                    <h1 class="page-title">Quizzes Management</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn btn-primary" id="createQuizBtn">
+                            <i class="fas fa-plus"></i> Create Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--primary);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Total Quizzes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--success);">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>128</h3>
+                            <p>Active Quizzes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--warning);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>5,247</h3>
+                            <p>Total Attempts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: var(--info);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>76%</h3>
+                            <p>Avg. Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Filters</h2>
+                    </div>
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select class="filter-select">
+                                <option>All Categories</option>
+                                <option>Mathematics</option>
+                                <option>Science</option>
+                                <option>History</option>
+                                <option>Languages</option>
+                                <option>Technology</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select class="filter-select">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Draft</option>
+                                <option>Archived</option>
+                                <option>Scheduled</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Teacher</label>
+                            <select class="filter-select">
+                                <option>All Teachers</option>
+                                <option>Emily Davis</option>
+                                <option>Robert Wilson</option>
+                                <option>Jennifer Lee</option>
+                                <option>David Miller</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Date Range</label>
+                            <select class="filter-select">
+                                <option>All Time</option>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 90 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quizzes Grid -->
+                <div class="quizzes-grid">
+                    <div class="quiz-card">
+                        <div class="quiz-header">
+                            <div class="quiz-title">Mathematics Basics</div>
+                            <div class="quiz-actions">
+                                <button class="btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="View Results">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                                <button class="btn-icon" title="Duplicate">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="quiz-teacher">
+                            <div class="user-cell">
+                                <div class="user-avatar-small">ED</div>
+                                <div class="user-details">
+                                    <div class="user-name">Emily Davis</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Mathematics</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>15 Questions</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>30 mins</span>
+                            </div>
+                        </div>
+                        <div class="quiz-stats">
+                            <div class="stat">
+                                <div class="stat-value">245</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">82%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.7</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <span class="status-badge active">Active</span>
+                            <div class="quiz-date">Created: Oct 15, 2023</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-header">
+                            <div class="quiz-title">Science Fundamentals</div>
+                            <div class="quiz-actions">
+                                <button class="btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="View Results">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                                <button class="btn-icon" title="Duplicate">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="quiz-teacher">
+                            <div class="user-cell">
+                                <div class="user-avatar-small">RW</div>
+                                <div class="user-details">
+                                    <div class="user-name">Robert Wilson</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Science</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>20 Questions</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>45 mins</span>
+                            </div>
+                        </div>
+                        <div class="quiz-stats">
+                            <div class="stat">
+                                <div class="stat-value">512</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">78%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.5</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <span class="status-badge active">Active</span>
+                            <div class="quiz-date">Created: Sep 28, 2023</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-header">
+                            <div class="quiz-title">World History Quiz</div>
+                            <div class="quiz-actions">
+                                <button class="btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="View Results">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                                <button class="btn-icon" title="Duplicate">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="quiz-teacher">
+                            <div class="user-cell">
+                                <div class="user-avatar-small">JL</div>
+                                <div class="user-details">
+                                    <div class="user-name">Jennifer Lee</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span>History</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>25 Questions</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 mins</span>
+                            </div>
+                        </div>
+                        <div class="quiz-stats">
+                            <div class="stat">
+                                <div class="stat-value">189</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.8</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <span class="status-badge draft">Draft</span>
+                            <div class="quiz-date">Created: Oct 20, 2023</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card">
+                        <div class="quiz-header">
+                            <div class="quiz-title">English Grammar Test</div>
+                            <div class="quiz-actions">
+                                <button class="btn-icon" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="View Results">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                                <button class="btn-icon" title="Duplicate">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="quiz-teacher">
+                            <div class="user-cell">
+                                <div class="user-avatar-small">DM</div>
+                                <div class="user-details">
+                                    <div class="user-name">David Miller</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Languages</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>30 Questions</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>45 mins</span>
+                            </div>
+                        </div>
+                        <div class="quiz-stats">
+                            <div class="stat">
+                                <div class="stat-value">367</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">91%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.9</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <span class="status-badge scheduled">Scheduled</span>
+                            <div class="quiz-date">Starts: Nov 1, 2023</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Quiz Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Quiz Activity</h2>
+                        <button class="btn btn-outline">View All Activity</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Quiz</th>
+                                    <th>Teacher</th>
+                                    <th>Category</th>
+                                    <th>Recent Attempt</th>
+                                    <th>Success Rate</th>
+                                    <th>Avg. Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="quiz-cell">
+                                            <div class="quiz-icon">
+                                                <i class="fas fa-calculator"></i>
+                                            </div>
+                                            <div class="quiz-details">
+                                                <div class="quiz-name">Advanced Calculus</div>
+                                                <div class="quiz-meta-small">15 Questions • 45 mins</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Emily Davis</td>
+                                    <td>Mathematics</td>
+                                    <td>2 hours ago</td>
+                                    <td>
+                                        <div class="progress-cell">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 75%"></div>
+                                            </div>
+                                            <span>75%</span>
+                                        </div>
+                                    </td>
+                                    <td>32 mins</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" title="View Results">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Preview">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="quiz-cell">
+                                            <div class="quiz-icon">
+                                                <i class="fas fa-flask"></i>
+                                            </div>
+                                            <div class="quiz-details">
+                                                <div class="quiz-name">Chemistry Basics</div>
+                                                <div class="quiz-meta-small">20 Questions • 60 mins</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Robert Wilson</td>
+                                    <td>Science</td>
+                                    <td>5 hours ago</td>
+                                    <td>
+                                        <div class="progress-cell">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 82%"></div>
+                                            </div>
+                                            <span>82%</span>
+                                        </div>
+                                    </td>
+                                    <td>48 mins</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" title="View Results">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Preview">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="quiz-cell">
+                                            <div class="quiz-icon">
+                                                <i class="fas fa-code"></i>
+                                            </div>
+                                            <div class="quiz-details">
+                                                <div class="quiz-name">Web Development</div>
+                                                <div class="quiz-meta-small">25 Questions • 90 mins</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>David Miller</td>
+                                    <td>Technology</td>
+                                    <td>1 day ago</td>
+                                    <td>
+                                        <div class="progress-cell">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 68%"></div>
+                                            </div>
+                                            <span>68%</span>
+                                        </div>
+                                    </td>
+                                    <td>72 mins</td>
+                                    <td><span class="badge badge-warning">Draft</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Preview">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-icon" title="Publish">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quiz Performance -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quiz Performance Overview</h2>
+                        <select class="filter-select">
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>Last Year</option>
+                        </select>
+                    </div>
+                    <div class="performance-cards">
+                        <div class="performance-card">
+                            <div class="performance-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="performance-info">
+                                <h3>1,247</h3>
+                                <p>Quiz Attempts</p>
+                                <span class="trend positive">+12%</span>
+                            </div>
+                        </div>
+                        <div class="performance-card">
+                            <div class="performance-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="performance-info">
+                                <h3>76%</h3>
+                                <p>Average Score</p>
+                                <span class="trend positive">+5%</span>
+                            </div>
+                        </div>
+                        <div class="performance-card">
+                            <div class="performance-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="performance-info">
+                                <h3>42m</h3>
+                                <p>Avg. Completion</p>
+                                <span class="trend negative">-3%</span>
+                            </div>
+                        </div>
+                        <div class="performance-card">
+                            <div class="performance-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="performance-info">
+                                <h3>4.7</h3>
+                                <p>Avg. Rating</p>
+                                <span class="trend positive">+0.2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>&copy; 2023 QuizPro - Educational Platform. All rights reserved.</p>
+            </footer>
+        </div>
+
+        <!-- Mobile Bottom Menu -->
+        <div class="mobile-menu">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="teachers.html" class="mobile-menu-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Teachers</span>
+            </a>
+            <a href="quizzes.html" class="mobile-menu-item active">
+                <i class="fas fa-book"></i>
+                <span>Quizzes</span>
+            </a>
+            <a href="reports.html" class="mobile-menu-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+            <a href="settings.html" class="mobile-menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Quiz-specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create Quiz Button
+            const createQuizBtn = document.getElementById('createQuizBtn');
+            if (createQuizBtn) {
+                createQuizBtn.addEventListener('click', function() {
+                    openCreateQuizPopup();
+                });
+            }
+
+            // Quiz card interactions
+            document.querySelectorAll('.quiz-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.quiz-actions')) {
+                        const quizTitle = this.querySelector('.quiz-title').textContent;
+                        console.log('Viewing quiz:', quizTitle);
+                        // In real app, navigate to quiz details
+                    }
+                });
+            });
+
+            // Filter functionality
+            const filterSelects = document.querySelectorAll('.filter-select');
+            filterSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    applyQuizFilters();
+                });
+            });
+        });
+
+        function openCreateQuizPopup() {
+            // Create popup overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'popup-overlay';
+            overlay.id = 'createQuizOverlay';
+            
+            // Create popup content
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.innerHTML = `
+                <div class="popup-header">
+                    <h3>Create New Quiz</h3>
+                    <button class="popup-close" id="closeQuizPopup">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="popup-body">
+                    <form id="createQuizForm">
+                        <div class="form-group">
+                            <label for="quizTitle" class="form-label">Quiz Title</label>
+                            <input type="text" id="quizTitle" class="form-control" placeholder="Enter quiz title" required>
+                            <div class="form-text">Choose a descriptive title for your quiz</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quizCategory" class="form-label">Category</label>
+                                <select id="quizCategory" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="mathematics">Mathematics</option>
+                                    <option value="science">Science</option>
+                                    <option value="history">History</option>
+                                    <option value="languages">Languages</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="arts">Arts</option>
+                                    <option value="business">Business</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quizTeacher" class="form-label">Assign Teacher</label>
+                                <select id="quizTeacher" class="form-control" required>
+                                    <option value="">Select Teacher</option>
+                                    <option value="emily">Emily Davis</option>
+                                    <option value="robert">Robert Wilson</option>
+                                    <option value="jennifer">Jennifer Lee</option>
+                                    <option value="david">David Miller</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quizDuration" class="form-label">Duration (minutes)</label>
+                                <input type="number" id="quizDuration" class="form-control" placeholder="e.g., 30" min="5" max="180" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quizQuestions" class="form-label">Number of Questions</label>
+                                <input type="number" id="quizQuestions" class="form-control" placeholder="e.g., 20" min="1" max="100" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quizDescription" class="form-label">Description</label>
+                            <textarea id="quizDescription" class="form-control" rows="3" placeholder="Enter quiz description..."></textarea>
+                            <div class="form-text">Provide a brief description of the quiz content</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Quiz Settings</label>
+                            <div class="settings-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="shuffleQuestions" checked>
+                                    <span class="checkmark"></span>
+                                    Shuffle Questions
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="showResults" checked>
+                                    <span class="checkmark"></span>
+                                    Show Results Immediately
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="allowRetakes">
+                                    <span class="checkmark"></span>
+                                    Allow Multiple Attempts
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="timeLimit" checked>
+                                    <span class="checkmark"></span>
+                                    Enable Time Limit
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quizDifficulty" class="form-label">Difficulty Level</label>
+                            <div class="difficulty-options">
+                                <label class="difficulty-option">
+                                    <input type="radio" name="difficulty" value="easy" checked>
+                                    <span class="difficulty-label easy">Easy</span>
+                                </label>
+                                <label class="difficulty-option">
+                                    <input type="radio" name="difficulty" value="medium">
+                                    <span class="difficulty-label medium">Medium</span>
+                                </label>
+                                <label class="difficulty-option">
+                                    <input type="radio" name="difficulty" value="hard">
+                                    <span class="difficulty-label hard">Hard</span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="popup-footer">
+                    <button type="button" class="btn btn-outline" id="cancelCreateQuiz">Cancel</button>
+                    <button type="submit" form="createQuizForm" class="btn btn-primary" id="submitCreateQuiz">Create Quiz</button>
+                </div>
+            `;
+            
+            overlay.appendChild(popup);
+            document.body.appendChild(overlay);
+            
+            // Add event listeners
+            document.getElementById('closeQuizPopup').addEventListener('click', closeCreateQuizPopup);
+            document.getElementById('cancelCreateQuiz').addEventListener('click', closeCreateQuizPopup);
+            document.getElementById('createQuizForm').addEventListener('submit', handleCreateQuizSubmit);
+            
+            // Close on overlay click
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    closeCreateQuizPopup();
+                }
+            });
+        }
+
+        function closeCreateQuizPopup() {
+            const overlay = document.getElementById('createQuizOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        function handleCreateQuizSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('quizTitle').value,
+                category: document.getElementById('quizCategory').value,
+                teacher: document.getElementById('quizTeacher').value,
+                duration: document.getElementById('quizDuration').value,
+                questions: document.getElementById('quizQuestions').value,
+                description: document.getElementById('quizDescription').value,
+                settings: {
+                    shuffleQuestions: document.getElementById('shuffleQuestions').checked,
+                    showResults: document.getElementById('showResults').checked,
+                    allowRetakes: document.getElementById('allowRetakes').checked,
+                    timeLimit: document.getElementById('timeLimit').checked
+                },
+                difficulty: document.querySelector('input[name="difficulty"]:checked').value
+            };
+            
+            // Validate form
+            if (!formData.title || !formData.category || !formData.teacher) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Simulate API call
+            simulateCreateQuizAPI(formData);
+        }
+
+        function simulateCreateQuizAPI(formData) {
+            const submitBtn = document.getElementById('submitCreateQuiz');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Quiz...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                console.log('Quiz created:', formData);
+                showNotification('Quiz created successfully!', 'success');
+                closeCreateQuizPopup();
+                document.getElementById('createQuizForm').reset();
+            }, 1500);
+        }
+
+        function applyQuizFilters() {
+            // Simulate filter application
+            console.log('Applying quiz filters...');
+            // In real app, this would filter the quiz list
+        }
+    </script>
+</body>
+</html>

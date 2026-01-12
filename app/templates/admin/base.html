@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Quiz Banking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/superadmin.css')}}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+           <i class="fas fa-chalkboard-teacher"></i>
+            <h1>QuizBank Admin</h1>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="user-details">
+                <h3>Admin</h3>
+                <p class="role">admin Administrator</p>
+                <p>{{session.get("email")}}</p>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{url_for('admin_bp.admindashboard')}}" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+          
+            <li class="nav-item">
+                <a href="{{url_for('admin_bp.teachers')}}" class="nav-link" data-page="teachers">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Teachers</span>
+                </a>
+            </li>
+          
+           
+             <li class="nav-item">
+                <a href="{{url_for('admin_bp.quiz')}}" class="nav-link" data-page="system-logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Quiz</span>
+                </a>
+            </li> 
+          <!--  <li class="nav-item">
+                <a href="{{url_for('admin_bp.setting')}}" class="nav-link" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li> -->
+            <li class="nav-item">
+                <a href="{{url_for('admin_bp.setting')}}" class="nav-link" >
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+           
+
+
+        {% block content %}
+
+        {% endblock  %}
+
+         
+        
+    
+
+    <script src="{{url_for('static',filename='js/admin.js')}}">
+      
+    </script>
+
+  
+</body>
+</html>

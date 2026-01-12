@@ -1,0 +1,101 @@
+{%extends 'teacher/base.html'%}
+{%block title%} Dashboard {%endblock%}
+
+{%block content%}
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Page Content -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon quiz">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Total Quizzes</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon student">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>245</h3>
+                        <p>Students Enrolled</p>
+                    </div>
+                </div>
+                
+               
+                
+                <div class="stat-card">
+                    <div class="stat-icon subscription">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Premium</h3>
+                        <p>Current Plan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-quizzes">
+                <h3 class="section-title">Recent Quizzes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Quiz Title</th>
+                                <th>Category</th>
+                                <th>Questions</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {%for view in views%}
+                            <tr>
+                                <td>{{view[5]}}</td>
+                                <td>Math</td>
+                                <td>15</td>
+                                <td><span class="status-badge status-published">Published</span></td>
+                                <td>2023-10-15</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            <tr>
+                                <td>Science Fundamentals</td>
+                                <td>Science</td>
+                                <td>20</td>
+                                <td><span class="status-badge status-published">Published</span></td>
+                                <td>2023-10-10</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>History Quiz</td>
+                                <td>History</td>
+                                <td>10</td>
+                                <td><span class="status-badge status-draft">Draft</span></td>
+                                <td>2023-10-05</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+{%endblock%}
+
+  

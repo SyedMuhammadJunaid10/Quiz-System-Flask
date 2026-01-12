@@ -1,0 +1,80 @@
+{%extends 'teacher/base.html'%}
+{%block title%} View Quiz{%endblock%}
+
+{%block content%}
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="page-header">
+                <h2 class="section-title">My Quizzes</h2>
+                <a href="{{url_for('teacher_bp.createQuiz')}}" class="btn btn-primary" id="createNewQuizBtn">
+                    <i class="fas fa-plus"></i> Create New Quiz
+                </a>
+            </div>
+            
+            <div class="quiz-filters">
+                <button class="filter-btn active" data-filter="all">All Quizzes</button>
+               <!-- <button class="filter-btn" data-filter="published">Published</button>
+                <button class="filter-btn" data-filter="draft">Draft</button>
+                <button class="filter-btn" data-filter="archived">Archived</button>-->
+            </div>
+            {%for view in views%}
+            <div class="quiz-grid">
+                <div class="quiz-card">
+                    <div class="quiz-card-header">
+                        <h3 class="quiz-card-title">{{view[2]}}</h3>
+                        <p class="quiz-card-category">{{view[8]}}</p>
+                    </div>
+                    <div class="quiz-card-body">
+                        <div class="quiz-meta">
+                            <div class="quiz-meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>{{view[6]}} Questions</span>
+                            </div>
+                            <div class="quiz-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>{{view[7]}} mins</span>
+                            </div>
+                        </div>
+                        <p>{{view[3]}}</p>
+                        <div class="quiz-card-actions">
+                            <button class="btn btn-outline btn-sm">Edit</button>
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </div>
+                    </div>
+                </div>
+               
+                
+             
+                
+             <!--   <div class="quiz-card">
+                    <div class="quiz-card-header">
+                        <h3 class="quiz-card-title">English Grammar</h3>
+                        <p class="quiz-card-category">English</p>
+                    </div>
+                    <div class="quiz-card-body">
+                        <div class="quiz-meta">
+                            <div class="quiz-meta-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>25 Questions</span>
+                            </div>
+                            <div class="quiz-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>40 mins</span>
+                            </div>
+                        </div>
+                        <p>Test your understanding of English grammar rules and usage.</p>
+                        <div class="quiz-card-actions">
+                            <button class="btn btn-primary btn-sm">View</button>
+                            <button class="btn btn-outline btn-sm">Edit</button>
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+                {%endfor%}
+
+        </div>
+    </main>
+{%endblock%}
+  

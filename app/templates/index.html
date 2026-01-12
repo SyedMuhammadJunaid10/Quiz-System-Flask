@@ -1,0 +1,256 @@
+{% extends "mainbase.html" %}
+{%block content%}
+
+    <!-- Hero Section -->
+    <section class="hero" >
+        <div class="hero-container" id="Home">
+            <div class="hero-content">
+                <h1>Revolutionize Your Teaching with Smart Quiz Management</h1>
+                <p>Create, manage, and monetize quizzes effortlessly. Perfect for educators, trainers, and institutions looking to streamline assessment processes.</p>
+                
+                <div class="hero-actions">
+                    <a href="{{url_for('auth_bp.register')}}" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Start Free Trial
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-large">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Active Teachers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10,000+</h3>
+                        <p>Quizzes Created</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>User Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="QuizBank Dashboard">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section" >
+        <div class="section-title" id="Features">
+            <h2>Powerful Features for Modern Educators</h2>
+            <p>Everything you need to create engaging quizzes, manage students, and grow your teaching business</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Intuitive Quiz Creation</h3>
+                <p>Create beautiful quizzes with our drag-and-drop interface. Add multiple question types, images, videos, and more.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Advanced Analytics</h3>
+                <p>Get detailed insights into student performance, quiz effectiveness, and engagement metrics with real-time analytics.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Monetization Tools</h3>
+                <p>Set up subscription plans, one-time payments, or bundle offers. Integrated payment processing with multiple gateways.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <div class="section-title" id="About">
+            <h2>Designed for All Types of Educators</h2>
+            <p>Whether you're an independent teacher, school administrator, or corporate trainer, we have the right tools for you</p>
+        </div>
+
+        <div class="service-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="teachers">For Teachers</button>
+                <button class="tab-btn" data-tab="admins">For Admins</button>
+                <button class="tab-btn" data-tab="institutions">For Institutions</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="teachers">
+                    <div class="tab-pane-content">
+                        <div class="tab-pane-image">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Teacher Features">
+                        </div>
+                        <div class="tab-pane-text">
+                            <h3>Empower Your Teaching Business</h3>
+                            <p>Create and sell quizzes, manage students, and track performance all in one platform. Perfect for independent educators and tutors.</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Create unlimited quizzes with various question types</li>
+                                <li><i class="fas fa-check"></i> Set up subscription plans and one-time payments</li>
+                                <li><i class="fas fa-check"></i> Student progress tracking and analytics</li>
+                                <li><i class="fas fa-check"></i> Automated grading and feedback system</li>
+                                <li><i class="fas fa-check"></i> Custom branding and white-label options</li>
+                            </ul>
+                            <a href="signup.html?role=teacher" class="btn btn-primary">Start as Teacher</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="admins">
+                    <div class="tab-pane-content">
+                        <div class="tab-pane-text">
+                            <h3>Complete School Management System</h3>
+                            <p>Manage multiple teachers, monitor performance, and handle billing in one comprehensive dashboard.</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Multi-teacher management and permission control</li>
+                                <li><i class="fas fa-check"></i> Centralized billing and subscription management</li>
+                                <li><i class="fas fa-check"></i> School-wide analytics and reporting</li>
+                                <li><i class="fas fa-check"></i> Custom payment plans for different teacher tiers</li>
+                                <li><i class="fas fa-check"></i> Bulk operations and data export capabilities</li>
+                            </ul>
+                            <a href="signup.html?role=admin" class="btn btn-primary">Start as Admin</a>
+                        </div>
+                        <div class="tab-pane-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80" alt="Admin Features">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="institutions">
+                    <div class="tab-pane-content">
+                        <div class="tab-pane-image">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Institution Features">
+                        </div>
+                        <div class="tab-pane-text">
+                            <h3>Enterprise-Grade Solutions</h3>
+                            <p>Scalable solutions for universities, training centers, and corporate learning departments.</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Custom domain and branding</li>
+                                <li><i class="fas fa-check"></i> API access and custom integrations</li>
+                                <li><i class="fas fa-check"></i> Advanced security and compliance features</li>
+                                <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                                <li><i class="fas fa-check"></i> SLA guarantees and priority support</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary">Contact Sales</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="section">
+        <div class="section-title" id="Pricing">
+            <h2>Flexible Pricing Plans</h2>
+            <p>Choose the perfect plan for your needs. All plans include our core features.</p>
+        </div>
+
+        <div class="pricing-plans">
+        {%for plan in plans%}
+            <div class="pricing-card">
+                <div class="pricing-header">
+
+                    <h3 class="pricing-name">{{plan[1]}}</h3>
+                    <div class="pricing-price">${{plan[2]}}<span>/{{plan[7]}}</span></div>
+                    <p>Perfect for individual teachers</p>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Create up to 5 quizzes</li>
+                    <li><i class="fas fa-check"></i> {{plan[5]}} questions per quiz</li>
+                    <li><i class="fas fa-check"></i> Basic analytics</li>
+                    <li class="disabled"><i class="fas fa-times"></i> Custom branding</li>
+                    <li class="disabled"><i class="fas fa-times"></i> Priority support</li>
+                </ul>
+               <form action="{{ url_for('main_bp.payment_subscription', plan_id=plan[0]) }}" method="POST">
+                 <button type="submit" class="btn btn-secondary btn-block">
+                     Get Started
+                 </button>
+</form>
+
+            </div>
+           <!--<div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="pricing-header">
+                    <h3 class="pricing-name">Premium</h3>
+                    <div class="pricing-price">$19.99<span>/month</span></div>
+                    <p>Best for growing teaching business</p>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Create up to 50 quizzes</li>
+                    <li><i class="fas fa-check"></i> 200 questions per quiz</li>
+                    <li><i class="fas fa-check"></i> Advanced analytics</li>
+                    <li><i class="fas fa-check"></i> Custom branding</li>
+                    <li><i class="fas fa-check"></i> Priority support</li>
+                </ul>
+                <a href="signup.html" class="btn btn-primary btn-block">Get Started</a>
+            </div>
+
+            -->
+             {% endfor %}
+
+        </div>
+
+
+        <div class="text-center" style="margin-top: 50px;">
+            <a href="pricing.html" class="btn btn-secondary">View All Plans & Features</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="section-title">
+            <h2>Trusted by Educators Worldwide</h2>
+            <p>See what our users have to say about QuizBank</p>
+        </div>
+
+        <div class="testimonial-slider">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    "QuizBank has completely transformed how I manage my online courses. The analytics helped me identify weak areas in my teaching, and my students love the interactive quizzes."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Jelan Raza</h4>
+                        <p>Mathematics Teacher & Online Tutor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="section-title">
+            <h2>Ready to Transform Your Teaching?</h2>
+            <p>Join thousands of educators who are already using QuizBank to enhance their teaching and grow their business.</p>
+        </div>
+        <div class="cta-buttons">
+            <a href="{{url_for('auth_bp.register')}}" class="btn btn-primary btn-large">
+                <i class="fas fa-rocket"></i> Start Free Trial
+            </a>
+            <a href="contact.html" class="btn btn-secondary btn-large">
+                <i class="fas fa-calendar"></i> Book a Demo
+            </a>
+        </div>
+    </section>
+
+
+
+    {%endblock%}
+

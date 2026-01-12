@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Quiz Banking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/teacher.css')}}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h1>QuizBank</h1>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+                <h3>John Teacher</h3>
+                <p class="role">Teacher</p>
+                <p>{{session.get("email")}}</p>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.teacherdashboard')}}" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.createQuiz')}}" class="nav-link" data-page="create-quiz">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create Quiz</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.viewQuiz')}}" class="nav-link" data-page="my-quizzes">
+                    <i class="fas fa-list-alt"></i>
+                    <span>My Quizzes</span>
+                </a>
+            </li>
+           
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.result')}}" class="nav-link" data-page="results">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Results</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.profile')}}" class="nav-link" data-page="profile">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{url_for('teacher_bp.logout')}}" class="nav-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="pageTitle">Dashboard</h2>
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="current-date">
+                    <i class="far fa-calendar"></i>
+                    <span id="currentDate">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        {%block content%} {%endblock%}
+    
+
+          <script src="{{url_for('static',filename='js/teacher.js')}}"></script>
+</body>
+</html>

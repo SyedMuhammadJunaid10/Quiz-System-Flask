@@ -1,0 +1,435 @@
+{%extends 'superAdmin/Basedashboard.html'%}
+{%block title%} superAdmin | Setting {%endblock%}
+{%block content%}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 class="page-title" id="pageTitle">System Settings</h2>
+            </div>
+            
+            <div class="topbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">0</span>
+                </button>
+                <div class="current-date">
+                    <i class="far fa-calendar"></i>
+                    <span id="currentDate">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="settings-tabs" style="margin-bottom: 30px;">
+                <div style="display: flex; gap: 10px; border-bottom: 1px solid #e2e8f0; overflow-x: auto;">
+                    <button class="tab-btn active" data-tab="general">General</button>
+                    <button class="tab-btn" data-tab="payment">Payment</button>
+                    <button class="tab-btn" data-tab="security">Security</button>
+                    <button class="tab-btn" data-tab="email">Email</button>
+                    <button class="tab-btn" data-tab="maintenance">Maintenance</button>
+                </div>
+            </div>
+            
+            <div class="tab-content active" id="generalTab">
+                <div class="form-container">
+                    <h3 class="section-title mb-20">General Settings</h3>
+                    
+                    <form id="generalSettingsForm">
+                        <div class="form-group">
+                            <label for="siteName" class="form-label">Site Name</label>
+                            <input type="text" id="siteName" class="form-control" value="QuizBank Learning System">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="siteUrl" class="form-label">Site URL</label>
+                            <input type="url" id="siteUrl" class="form-control" value="https://quizbank.example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timezone" class="form-label">Timezone</label>
+                            <select id="timezone" class="form-control">
+                                <option value="UTC-5">(GMT-5) Eastern Time</option>
+                                <option value="UTC-8">(GMT-8) Pacific Time</option>
+                                <option value="UTC+0" selected>(GMT+0) UTC</option>
+                                <option value="UTC+5.5">(GMT+5.5) India</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dateFormat" class="form-label">Date Format</label>
+                            <select id="dateFormat" class="form-control">
+                                <option value="YYYY-MM-DD">2023-10-25</option>
+                                <option value="MM/DD/YYYY">10/25/2023</option>
+                                <option value="DD/MM/YYYY">25/10/2023</option>
+                                <option value="MMMM D, YYYY">October 25, 2023</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="defaultLanguage" class="form-label">Default Language</label>
+                            <select id="defaultLanguage" class="form-control">
+                                <option value="en" selected>English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">System Maintenance</label>
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="radio" name="maintenance" value="off" checked>
+                                    <span>Live Mode</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="radio" name="maintenance" value="on">
+                                    <span>Maintenance Mode</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Reset</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="paymentTab">
+                <div class="form-container">
+                    <h3 class="section-title mb-20">Payment Settings</h3>
+                    
+                    <form id="paymentSettingsForm">
+                        <div class="form-group">
+                            <label for="currency" class="form-label">Default Currency</label>
+                            <select id="currency" class="form-control">
+                                <option value="USD" selected>US Dollar ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                                <option value="GBP">British Pound (£)</option>
+                                <option value="INR">Indian Rupee (₹)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taxRate" class="form-label">Tax Rate (%)</label>
+                            <input type="number" id="taxRate" class="form-control" value="0" step="0.1" min="0" max="50">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Payment Gateways</label>
+                            <div class="form-control" style="height: auto; padding: 15px;">
+                                <div style="display: flex; flex-direction: column; gap: 15px;">
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <i class="fab fa-cc-stripe" style="color: #6772e5; font-size: 1.2rem;"></i>
+                                            <span>Stripe</span>
+                                        </div>
+                                        <input type="checkbox" name="gateways" value="stripe" checked>
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <i class="fab fa-cc-paypal" style="color: #00457c; font-size: 1.2rem;"></i>
+                                            <span>PayPal</span>
+                                        </div>
+                                        <input type="checkbox" name="gateways" value="paypal" checked>
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <i class="fas fa-university" style="color: #666; font-size: 1.2rem;"></i>
+                                            <span>Bank Transfer</span>
+                                        </div>
+                                        <input type="checkbox" name="gateways" value="bank" checked>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paymentTerms" class="form-label">Payment Terms</label>
+                            <select id="paymentTerms" class="form-control">
+                                <option value="net7">Net 7 Days</option>
+                                <option value="net15">Net 15 Days</option>
+                                <option value="net30" selected>Net 30 Days</option>
+                                <option value="due_on_receipt">Due on Receipt</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="invoicePrefix" class="form-label">Invoice Prefix</label>
+                            <input type="text" id="invoicePrefix" class="form-control" value="INV-" placeholder="e.g., INV-">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Reset</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="securityTab">
+                <div class="form-container">
+                    <h3 class="section-title mb-20">Security Settings</h3>
+                    
+                    <form id="securitySettingsForm">
+                        <div class="form-group">
+                            <label for="loginAttempts" class="form-label">Max Login Attempts</label>
+                            <input type="number" id="loginAttempts" class="form-control" value="5" min="1" max="10">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lockoutTime" class="form-label">Lockout Time (minutes)</label>
+                            <input type="number" id="lockoutTime" class="form-control" value="30" min="1" max="1440">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sessionTimeout" class="form-label">Session Timeout (minutes)</label>
+                            <input type="number" id="sessionTimeout" class="form-control" value="120" min="5" max="1440">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Security Features</label>
+                            <div class="form-control" style="height: auto; padding: 15px;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="2fa" checked>
+                                        <span>Two-Factor Authentication</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="ip_whitelist">
+                                        <span>IP Whitelisting</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="ssl" checked disabled>
+                                        <span>SSL Encryption</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="password_expiry" checked>
+                                        <span>Password Expiry (90 days)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="activity_logs" checked>
+                                        <span>Activity Logging</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="security" value="brute_force" checked>
+                                        <span>Brute Force Protection</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="backupFrequency" class="form-label">Backup Frequency</label>
+                            <select id="backupFrequency" class="form-control">
+                                <option value="daily">Daily</option>
+                                <option value="weekly" selected>Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Reset</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Email Settings Tab -->
+            <div class="tab-content" id="emailTab">
+                <div class="form-container">
+                    <h3 class="section-title mb-20">Email Settings</h3>
+                    <p class="text-muted mb-20">Configure email server settings and templates</p>
+                    
+                    <form id="emailSettingsForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="smtpHost" class="form-label">SMTP Host</label>
+                                <input type="text" id="smtpHost" class="form-control" value="smtp.gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="smtpPort" class="form-label">SMTP Port</label>
+                                <input type="number" id="smtpPort" class="form-control" value="587">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="smtpUser" class="form-label">SMTP Username</label>
+                                <input type="text" id="smtpUser" class="form-control" value="noreply@quizbank.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="smtpPass" class="form-label">SMTP Password</label>
+                                <input type="password" id="smtpPass" class="form-control" placeholder="••••••••">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fromEmail" class="form-label">From Email Address</label>
+                            <input type="email" id="fromEmail" class="form-control" value="noreply@quizbank.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fromName" class="form-label">From Name</label>
+                            <input type="text" id="fromName" class="form-control" value="QuizBank System">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Test Email</button>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Maintenance Tab -->
+            <div class="tab-content" id="maintenanceTab">
+                <div class="form-container">
+                    <h3 class="section-title mb-20">System Maintenance</h3>
+                    
+                    <div class="card mb-20">
+                        <div class="card-header">
+                            <h4 class="card-title">Database Operations</h4>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Last Backup</label>
+                                <div class="form-control">2023-10-25 02:00 AM</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Backup Size</label>
+                                <div class="form-control">245 MB</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-10">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-database"></i> Backup Now
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-download"></i> Download Backup
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-20">
+                        <div class="card-header">
+                            <h4 class="card-title">Cache Management</h4>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cache Status</label>
+                            <div class="form-control">Enabled (45 MB used)</div>
+                        </div>
+                        <div class="d-flex gap-10">
+                            <button class="btn btn-warning">
+                                <i class="fas fa-sync"></i> Clear Cache
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-ban"></i> Disable Cache
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">System Health</h4>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Server Uptime</label>
+                                <div class="form-control">99.8%</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Storage Usage</label>
+                                <div class="form-control">65% (3.2GB/5GB)</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Memory Usage</label>
+                                <div class="form-control">42%</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">CPU Usage</label>
+                                <div class="form-control">18%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId + 'Tab').classList.add('active');
+            });
+        });
+        
+        // Form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Settings saved successfully!', 'success');
+            });
+        });
+        
+        // Initialize settings tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        if (tabBtns.length > 0) {
+            tabBtns[0].click();
+        }
+    </script>
+    
+    <style>
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--gray-color);
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        
+        .tab-btn:hover {
+            color: var(--accent-color);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+{%endblock%}

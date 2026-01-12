@@ -1,0 +1,246 @@
+{%extends 'teacher/base.html'%}
+{%block title%} create Quiz {%endblock%}
+
+{%block content%}
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Page Content -->
+          <!--  <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon quiz">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Total Quizzes</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon student">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>245</h3>
+                        <p>Students Enrolled</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon earnings">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$1,250</h3>
+                        <p>Total Earnings</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon subscription">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Premium</h3>
+                        <p>Current Plan</p>
+                    </div>
+                </div>
+            </div> -->
+            
+     
+
+
+
+                   <!-- Create Quiz Page -->
+            <div class="page" id="create-quiz">
+                <div class="page-header">
+                    <h2 class="section-title">Create New Quiz</h2>
+                </div>
+                
+                <div class="quiz-form-container">
+                    <form id="quizForm" action="">
+                        <div class="form-group">
+                            <label for="quizTitle" class="form-label">Quiz Title</label>
+                            <input type="text" id="quizTitle" name="quizTitle" class="form-control" placeholder="Enter quiz title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quizDescription" class="form-label">Description</label>
+                            <textarea id="quizDescription" name="quizDescription" class="form-control" rows="3" placeholder="Enter quiz description"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quizCategory" class="form-label">Category</label>
+                            <input type="text" id="quizCategory" name="quizCategory" class="form-control" placeholder="Enter quiz title" required>
+                               
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="timeLimit" class="form-label">Time Limit (minutes)</label>
+                                <input type="number" id="timeLimit" name="timeLimit" class="form-control" placeholder="Enter time limit" min="1" max="180">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="passingScore" class="form-label">Passing Score (%)</label>
+                                <input type="number" id="passingScore" name="passingScore" class="form-control" placeholder="Enter passing score" min="0" max="100" value="60">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="totalQuestions" class="form-label">Number of Questions</label>
+                                <input type="number" id="totalQuestions" name="totalQuestions" class="form-control" placeholder="Enter number of questions" min="1" max="100" required>
+                            </div>
+                        </div>
+                        
+                       <div class="form-group">
+                            <button type="button" class="btn btn-primary" id="addQuestionsBtn">
+                                <i class="fas fa-plus-circle"></i> Add Questions
+                            </button>
+                        </div>
+                        
+                        <div class="questions-list" id="questionsList">
+                             Questions will be added here dynamically 
+                            <p class="text-muted">No questions added yet. Click "Add Questions" to start.</p>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="saveDraftBtn">Save as Draft</button>
+                            <button  type="submit" class="btn btn-primary" id="createQuiz">Create Quiz</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+
+        <!-- MCQ Popup Modal -->
+
+           <div class="modal-overlay" id="mcqModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Questions</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="question-counter" id="questionCounter">
+                    Question 1 of <span id="totalQuestionsCount">0</span>
+                </div>
+                
+                <div class="question-form" id="questionForm">
+                    <div class="form-group">
+                        <label for="questionText" class="form-label">Question Text</label>
+                        <textarea id="questionText" name="questionText" class="form-control" rows="3" placeholder="Enter your question"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Options</label>
+                        <div id="optionsContainer">
+                            <div class="option-item">
+                                <input type="radio" name="correctOption" value="1" checked>
+                                <input type="text" name="OptionA" class="form-control option-input" placeholder="Option 1">
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" name="correctOption" value="2">
+                                <input type="text" name="OptionB" class="form-control option-input" placeholder="Option 2">
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" name="correctOption" value="3">
+                                <input type="text" name="OptionC" class="form-control option-input" placeholder="Option 3">
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" name="correctOption" value="4">
+                                <input type="text" name="OptionD" class="form-control option-input" placeholder="Option 4">
+                            </div>
+                        </div>
+                        <!-- <button type="button" class="add-option-btn" id="addOptionBtn">
+                            <i class="fas fa-plus"></i> Add Another Option
+                        </button>
+                    </div> -->
+                    
+                    <div class="form-group">
+                        <label for="explanation" class="form-label">Explanation (Optional)</label>
+                        <textarea id="explanation" class="form-control" rows="2" placeholder="Add explanation for the correct answer"></textarea>
+                    </div>
+                </div>
+                
+                <div class="question-navigation">
+                    <button class="btn btn-outline" id="prevQuestionBtn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div>
+                        <button class="btn btn-outline" id="saveQuestionBtn">Save Question</button>
+                        <button class="btn btn-primary" id="nextQuestionBtn">Next Question <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </form>
+                
+                <div class="questions-list" id="addedQuestionsList">
+                    <h4>Added Questions</h4>
+                    <div id="questionsPreview">
+                        <!-- Questions preview will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+   <!--    <div class="recent-quizzes">
+                <h3 class="section-title">Recent Quizzes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Quiz Title</th>
+                                <th>Category</th>
+                                <th>Questions</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mathematics Basics</td>
+                                <td>Math</td>
+                                <td>15</td>
+                                <td><span class="status-badge status-published">Published</span></td>
+                                <td>2023-10-15</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Science Fundamentals</td>
+                                <td>Science</td>
+                                <td>20</td>
+                                <td><span class="status-badge status-published">Published</span></td>
+                                <td>2023-10-10</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>History Quiz</td>
+                                <td>History</td>
+                                <td>10</td>
+                                <td><span class="status-badge status-draft">Draft</span></td>
+                                <td>2023-10-05</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">View</button>
+                                    <button class="btn btn-outline btn-sm">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>-->
+{%endblock%}
+

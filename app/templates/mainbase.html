@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizBank - Advanced Quiz Banking System for Educators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/main.css')}}">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-chalkboard-teacher logo-icon"></i>
+                <span>QuizBank</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="{{url_for('main_bp.index')}}" class="nav-link active">Home</a></li>
+                    <li><a href="#Features" class="nav-link">Features</a></li>
+                    <li><a href="#Pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#About" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="{{url_for('auth_bp.login')}}" class="btn btn-secondary">Login</a>
+                <a href="{{url_for('auth_bp.register')}}" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    {%block content%}   {% endblock %}
+
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container" id='contact'>
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-chalkboard-teacher footer-logo-icon"></i>
+                    <span>QuizBank</span>
+                </div>
+                <p>Revolutionizing education through smart quiz management and monetization tools for educators worldwide.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#Home">Home</a></li>
+                    <li><a href="#Features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-services">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="features.html#teachers">For Teachers</a></li>
+                    <li><a href="features.html#admins">For Admins</a></li>
+                    <li><a href="features.html#institutions">For Institutions</a></li>
+                    <li><a href="pricing.html">Payment Plans</a></li>
+                    <li><a href="contact.html">Custom Solutions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Technify Company Near Ali Place</p>
+                <p><i class="fas fa-phone"></i> +92 3123974470</p>
+                <p><i class="fas fa-envelope"></i>junaidsm10@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 10:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 QuizBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Login to QuizBank</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Login form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{url_for('static',filename='js/main.js')}}"></script>
+</body>
+</html>
